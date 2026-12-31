@@ -313,10 +313,7 @@
           ><span><i class="red"></i>Overdue</span
           ><span><i class="green"></i>Paid</span>
         </div>
-        <div class="row">
-          <h2 id="dayTitle"></h2>
-          <button id="add" class="primary">Add booking</button>
-        </div>
+        <div class="row"><h2 id="dayTitle"></h2></div>
         <div id="list"></div>
       </section>
       <section id="earnView" hidden>
@@ -350,7 +347,7 @@
 
     <dialog id="dlg">
       <form id="form">
-        <h2 id="formTitle"></h2>
+        <h2 id="formTitle" tabindex="-1" autofocus></h2>
         <br />
         <label
           >Start date<input type="date" name="start_date" required

@@ -17,7 +17,8 @@ const status = (b, day) =>
 let bookings = [],
   selected = iso(new Date()),
   view = parse(selected),
-  editing = null;
+  editing = null,
+  tapped = null;
 view.setDate(1);
 
 async function load() {
@@ -62,8 +63,10 @@ function render() {
     el.textContent = n;
     el.setAttribute("aria-label", `${day} ${color}`);
     el.onclick = () => {
-      selected = day;
+      const again = day === tapped;
+      selected = tapped = day;
       render();
+      if (!found.length || again) openForm(null);
     };
     grid.append(el);
   }
@@ -80,7 +83,10 @@ function render() {
     el.onclick = () => openForm(b);
     list.append(el);
   }
-  if (!list.children.length) list.textContent = "No bookings on this day.";
+  if (list.children.length)
+    list.append("Tap the date again to add another booking.");
+  if (!list.children.length)
+    list.textContent = "No bookings. Tap the date to book it.";
   earnings();
 }
 
@@ -200,7 +206,6 @@ $("del").onclick = async () => {
   load();
 };
 $("cancel").onclick = () => $("dlg").close();
-$("add").onclick = () => openForm(null);
 $("prev").onclick = () => {
   view.setMonth(view.getMonth() - 1);
   render();
